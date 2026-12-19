@@ -1,6 +1,19 @@
 # graphrag-eval-hub
 
+[![CI](https://github.com/tatsuki-github/graphrag-eval-hub/actions/workflows/ci.yml/badge.svg)](https://github.com/tatsuki-github/graphrag-eval-hub/actions/workflows/ci.yml)
+
 > **TypeScript統一（Next.js + Hono + Zod + pgvector）で構築した、Human-in-the-Loop承認機能・Cytoscape.js可視化・マルチLLMコスト比較を備えた Graph RAG vs Vector RAG 定量評価コンソール**
+
+## アーキテクチャ概要
+
+```mermaid
+flowchart LR
+  UI["Next.js App Router<br/>React + Tailwind + Cytoscape.js"] -->|"SSE / Zod型共有"| API["Hono + @hono/zod-openapi<br/>Rate Limit Middleware"]
+  API --> EVAL["RAG Evaluator<br/>Vector RAG vs Graph RAG"]
+  API --> HITL["Human-in-the-Loop<br/>承認キュー + 監査ログ"]
+  EVAL --> DB["PostgreSQL + pgvector<br/>Drizzle ORM"]
+  HITL --> DB
+```
 
 ## なぜ作ったか（課題意識）
 生成AIを業務やBtoB SaaSへ組み込む際、実務で最も重要になるのは以下の3点です。
